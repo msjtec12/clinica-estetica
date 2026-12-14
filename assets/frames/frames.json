@@ -1,0 +1,8 @@
+{
+  "total": 150,
+  "largura": 1280,
+  "altura": 720,
+  "desktop": "assets/frames/desktop/f_{n}.jpg",
+  "mobile": "assets/frames/mobile/f_{n}.jpg",
+  "poster": "assets/frames/poster.jpg"
+}

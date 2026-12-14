@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <circle cx="60" cy="60" r="57" fill="#FAF8F5" stroke="#C5A059" stroke-width="3"/>
+  <!-- Lótus / folhas douradas superiores -->
+  <circle cx="60" cy="31" r="4.5" fill="#B08D57"/>
+  <path d="M60 39c-5.5 7.5-7 16-3.5 23 3.5 0 7 0 7 0 3.5-7 2-15.5-3.5-23z" stroke="#B08D57" stroke-width="2.6" stroke-linejoin="round" fill="#FBF5E8"/>
+  <path d="M35 47c7.5 1.5 14.5 6.5 18 14.5-6.5 1.5-14-1.5-18-14.5z" stroke="#B08D57" stroke-width="2.6" stroke-linejoin="round" fill="#FBF5E8"/>
+  <path d="M85 47c-7.5 1.5-14.5 6.5-18 14.5 6.5 1.5 14-1.5 18-14.5z" stroke="#B08D57" stroke-width="2.6" stroke-linejoin="round" fill="#FBF5E8"/>
+  <!-- Laço orgânico inferior em esmeralda/grafite -->
+  <path d="M30 74c0-5 7-8 15-5.5 8 2.5 15 9.5 15 9.5s7-7 15-9.5c8-2.5 15 .5 15 5.5 0 5.5-8 8.5-16 5.5-6.5-2.4-14-9.5-14-9.5s-7.5 7.1-14 9.5c-8 3-16 0-16-5.5z" stroke="#2E5A4C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,13 @@
+Mídia da Landing Page — Espaço Saúde & Bem Estar - Viviana Trindade
+
+1. Foto Profissional da Especialista:
+Salve a foto desejada neste mesmo diretório com o nome exato:
+  viviana-trindade.jpg
+
+Caminho completo:
+  c:\Users\massa\Desktop\site_clinica\assets\viviana-trindade.jpg
+
+Assim que o arquivo existir com esse nome, a página exibirá a foto automaticamente na moldura orgânica da dobra principal, substituindo o espaço reservado.
+
+Recomendação de enquadramento:
+- Formato vertical (proporção aproximada 4:5), boa iluminação natural e foco no rosto/ombros.
