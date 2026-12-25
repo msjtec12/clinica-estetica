@@ -1606,3 +1606,12 @@ html:not(.js) .cine-momento--primeiro {
     animation-duration: 0.01ms !important;
   }
 }
+
+
+/* Identificação da prévia, sem alterar a abertura cinematográfica. */
+.preview-notice { margin: 0; padding: 0.65rem 1rem; background: var(--bg-cream); color: var(--text-primary, #243b34); border-bottom: 1px solid var(--border-subtle); font-size: 0.85rem; text-align: center; line-height: 1.55; }
+.preview-faq { max-width: 48rem; margin: 0 auto; }
+.preview-faq details { padding: 1rem; margin: 0.65rem 0; background: var(--bg-cream); border: 1px solid var(--border-subtle); border-radius: 0.65rem; }
+.preview-faq summary { font-weight: 600; cursor: pointer; }
+.preview-faq details p { margin: 0.9rem 0 0; line-height: 1.65; }
+.preview-faq a { text-decoration: underline; }
