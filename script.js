@@ -8,8 +8,8 @@
   var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var isMobile = window.matchMedia('(max-width: 767px)').matches;
 
-  if (cine && canvas && !prefersReduced) {
-    var ctx = canvas.getContext('2d');
+  var ctx = cine && canvas && !prefersReduced ? canvas.getContext('2d') : null;
+  if (ctx) {
     var totalFrames = 150;
     var pattern = isMobile
       ? 'assets/frames/mobile/f_{n}.jpg'
@@ -58,21 +58,32 @@
       canvas.classList.add('is-ready');
     };
 
+    var pending = 0;
+    var maxPending = 4;
+    var loadingStarted = false;
     var loadFrame = function (i) {
       if (frames[i]) return frames[i];
       var img = new Image();
       img.decoding = 'async';
-      img.src = frameSrc(i);
+      frames[i] = img;
+      pending += 1;
+      var settled = function () {
+        pending -= 1;
+        if (loadingStarted) loadBatch();
+      };
       img.onload = function () {
         if (Math.round(currentFrame) === i || drawnFrame === -1) {
           drawFrame(i, true);
         }
+        settled();
       };
-      frames[i] = img;
+      img.onerror = settled;
+      img.src = frameSrc(i);
       return img;
     };
 
-    // Preload progressivo em 4 passadas: cobre o filme todo rapidamente sem travar o início
+    // Prioridade inicial para o poster; os demais frames só são solicitados ao rolar.
+    // A sequência completa usa a mesma ordem de resolução, com até quatro requisições simultâneas.
     loadFrame(0);
     var queue = [];
     var seen = new Set([0]);
@@ -86,16 +97,12 @@
     });
 
     var qIdx = 0;
-    var loadBatch = function () {
-      for (var n = 0; n < 6 && qIdx < queue.length; n += 1) {
+    function loadBatch() {
+      while (pending < maxPending && qIdx < queue.length) {
         loadFrame(queue[qIdx]);
         qIdx += 1;
       }
-      if (qIdx < queue.length) {
-        setTimeout(loadBatch, 35);
-      }
-    };
-    loadBatch();
+    }
 
     var getProgress = function () {
       var rect = cine.getBoundingClientRect();
@@ -112,6 +119,7 @@
         var to = parseFloat(m.getAttribute('data-ate') || '1');
         var active = progress >= from && (progress < to || (to >= 1 && progress >= 0.99));
         m.classList.toggle('is-active', active);
+        m.inert = !active;
         if (active) {
           side = m.getAttribute('data-lado') || side;
         }
@@ -147,6 +155,13 @@
     };
 
     var requestTick = function () {
+      // Priorize o quadro correspondente ao primeiro gesto, preservando o poster como fallback.
+      if (!loadingStarted && cine.getBoundingClientRect().bottom > 0) {
+        loadingStarted = true;
+        var firstTarget = Math.round(getProgress() * (totalFrames - 1));
+        if (!frames[firstTarget] && pending < maxPending) loadFrame(firstTarget);
+        loadBatch();
+      }
       if (!rafId) {
         rafId = window.requestAnimationFrame(tick);
       }
